@@ -12,7 +12,7 @@ def admin_turn():
     real_words = []
     
     
-    while len(real_words) < 2:
+    while len(real_words) < 8:
         print(f"Enter word now {8 - len(real_words)} remaining")
         unchecked_word = input("Word: ").strip().upper()
         check = word_check(unchecked_word, real_words)
