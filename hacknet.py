@@ -1,4 +1,5 @@
 from tutorial import tutorial
+from singleplayer import singleplayer
 
 
 def main():
@@ -7,7 +8,7 @@ def main():
         try:
             prompt = (
                 input(
-                    "Type Start to begin or type Help for a guide on how the game works "
+                    "Type Start to begin or type Help for a guide on how the game works or type Singleplayer to play alone"
                 )
                 .lower()
                 .strip()
@@ -20,6 +21,8 @@ def main():
                 new_page()
                 hacker_turn(correct_word, words_list)
                 break
+            elif prompt == "singleplayer":
+                singleplayer()
             else:
                 continue
         except ValueError:
@@ -196,5 +199,5 @@ def show_summary(history, pattern_length, dud_used):
 def exit():
     input("Enter anything to exit")
 
-if __name__ == "main":
+if __name__ == "__main__":
     main()

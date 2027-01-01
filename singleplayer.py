@@ -1,9 +1,10 @@
 import requests
 import random
-from hacknet import hacker_turn
 
 
-def main():
+
+def singleplayer():
+    from hacknet import hacker_turn
     len = pick_len()
     words = get_words(len)
     real_world = choose_word_sp(words)
@@ -38,5 +39,3 @@ def get_words(length):
 def choose_word_sp(words):
     return random.choice(words)
 
-
-main()
