@@ -1,27 +1,38 @@
+from tutorial import tutorial
+
+
 def main():
     print("WELCOME TO HACKNET!")
-    prompt = (
-        input("Type Start to begin or type Help for a guide on how the game works ")
-        .lower()
-        .strip()
-    )
-    if prompt == "help":
-        tutorial()
-    elif prompt == "start":
-        print("ADMIN GOES FIRST")
-        correct_word, words_list = admin_turn()
-        new_page()
-        hacker_turn(correct_word, words_list)
-    else:
-        main()
+    while True:
+        try:
+            prompt = (
+                input(
+                    "Type Start to begin or type Help for a guide on how the game works "
+                )
+                .lower()
+                .strip()
+            )
+            if prompt == "help":
+                tutorial()
+                continue
+            elif prompt == "start":
+                correct_word, words_list = admin_turn()
+                new_page()
+                hacker_turn(correct_word, words_list)
+                break
+            else:
+                continue
+        except ValueError:
+            continue
 
 
 # CODE FOR THE ADMIN PROCESS
 def admin_turn():
+    print("ADMIN GOES FIRST")
     print("Hello Admin, time to enter your words")
     real_words = []
 
-    while len(real_words) < 8:
+    while len(real_words) < 4:
         print(f"Enter word now {8 - len(real_words)} remaining")
         unchecked_word = input("Word: ").strip().upper()
         check = word_check(unchecked_word, real_words)
@@ -66,17 +77,16 @@ def hacker_turn(encrypted, real_words):
         if guess == encrypted:
             history[guess] = pattern_length
             won = True
-        if guess == encrypted and attempts == 0:
-            print("Wow you really got that on your first try, congratulations you win!")
-            break
-        elif guess == encrypted and attempts == 3:
-            print("Close one huh, congratulations you win!")
-            break
-        elif guess == encrypted:
+            if attempts == 0:
+                print(
+                    "Wow you really got that on your first try, congratulations you win!"
+                )
+                break
+            elif attempts == 3:
+                print("Close one huh, congratulations you win!")
+                break
             print("Congratulations you win!")
             break
-        # elif guess == "dud":
-        #     dudded_list = remove_dud(real_words,encrypted)  #Ability to remove duds finna add this later
         elif guess == "DUD":
             if dud_used:
                 print("You already used your dud")
@@ -114,6 +124,7 @@ def hacker_turn(encrypted, real_words):
         print("LOCKED OUT")
         print(f"The password was {encrypted}")
     show_summary(history, pattern_length, dud_used)
+    exit()
 
 
 # Function to help check whether the word is valid
@@ -162,14 +173,6 @@ def new_page():
         x += 1
 
 
-# def remove_dud(real_words, encrypted):
-#     for x in real_words:
-#         if x != encrypted:
-#             return real_words.remove(x)
-#         else:
-#             continue
-
-
 def remove_dud(real_words, encrypted, history):
     for x in real_words:
         if x != encrypted and x not in history:
@@ -190,62 +193,8 @@ def show_summary(history, pattern_length, dud_used):
         print("The dud was not used")
 
 
-def tutorial():
-    print("""
-============ HACKNET TUTORIAL ============
+def exit():
+    input("Enter anything to exit")
 
-HOW THE GAME WORKS
-Two players share one keyboard. The ADMIN sets up the
-terminal. The HACKER tries to break in.
-
-PART 1: THE ADMIN
-1. Enter 8 words, one at a time.
-2. Every word must follow these rules:
-   • letters only, no numbers, spaces or symbols
-   • 4 to 8 letters long
-   • the same length as the first word
-   • not already in the list
-   Capital letters do not matter.
-3. A word that breaks a rule is rejected and does not
-   count. You will be asked for another one.
-4. Choose one word from your list as the PASSWORD.
-5. The screen clears so the hacker cannot see it.
-   Hacker, look away until the admin is done!
-
-PART 2: THE HACKER
-You have 4 attempts to guess the password.
-Each turn, type one word from the list.
-
-After a wrong guess you get two clues:
-• LIKENESS is how many letters match the password in
-  the same position, like Likeness: 3/5
-• The PATTERN shows the letters you have found. A *
-  means that position is still hidden. Found letters
-  stay revealed for the rest of the game.
-
-For example, if the password is CRATE and you guess
-TRACE, the likeness is 3/5 and the pattern is *RA*E
-
-FREE GUESSES
-These do not cost an attempt:
-• a word that is not in the list
-• a word you already guessed
-• pressing Enter with nothing typed
-
-THE DUD
-Type DUD instead of a guess to remove one wrong word
-from the list. You can use it ONCE per game, and it
-does not cost an attempt.
-
-WINNING AND LOSING
-• Guess the password to get access and win.
-• Use all 4 attempts without guessing it and the
-  terminal locks. The password is revealed.
-At the end you see every guess and its likeness.
-
-Good luck!
-==========================================
-""")
-
-
-main()
+if __name__ == "main":
+    main()
