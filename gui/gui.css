@@ -1,0 +1,95 @@
+:root{
+    --body-color: #7fcfa6;
+    --hover-color: #e6fff1;
+    --glow-color: #2dd4a0
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: "Creepy Body";
+    src: url(fonts/ShareTechMono-Regular.ttf);
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: "Creepy Sans";
+    src: url(fonts/VT323-Regular.ttf) format("truetype");
+    font-style:normal;
+    font-weight: 500;
+}
+
+.background{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    object-fit: cover;
+    filter: contrast(1.05) saturate(1.2) brightness(1);
+    z-index: -1;
+}
+
+.title{
+    text-align: center;
+    padding: 30px;
+}
+
+.title h1{
+    color: #b8f5d0;
+    text-shadow: #2dd4a0;
+    font-family: "Creepy Sans";
+    font-size: 60px;
+}
+
+.title h2{
+    color: #8fbfa6;
+    text-shadow: #2dd4a0;
+    font-family: "Creepy Sans";
+    font-size: 30px;
+}
+
+.options{
+    margin-top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+
+}
+
+.options button::before{
+    content: "> ";
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.options button{
+    font-family: "Creepy Body";
+    color:var(--body-color);
+    text-align: center;
+    font-size: 30px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    background-color: transparent;
+    border: none;
+}
+
+
+.options button:hover{
+    color: var(--hover-color);
+    text-shadow: 0 0 8px var(--glow-color);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.options button:hover::before{
+    opacity: 1;
+}
+
+.options #terminate:hover{
+    color:#ff5c6c;
+}
+
+

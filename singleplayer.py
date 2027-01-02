@@ -1,6 +1,6 @@
-import requests
 import random
 
+import requests
 
 
 def singleplayer():
