@@ -8,7 +8,7 @@ def main():
         try:
             prompt = (
                 input(
-                    "Type Start to begin or type Help for a guide on how the game works or type Singleplayer to play alone"
+                    "Type Start to begin or type Help for a guide on how the game works or type Singleplayer to play alone "
                 )
                 .lower()
                 .strip()
